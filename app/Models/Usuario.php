@@ -49,4 +49,8 @@ class Usuario extends Authenticatable
     {
         return $this->belongsToMany(Receta::class, 'favoritos');
     }
+    public function comentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class);
+    }
 }

@@ -14,12 +14,10 @@ return new class extends Migration
         Schema::create('comentarios', function (Blueprint $table) {
             $table->id();
             $table->text('contenido');
-            $table->dateTime('fecha');
+            $table->timestamp('fecha')->useCurrent();
 
             $table->foreignId('usuario_id')->constrained('usuarios')->cascadeOnDelete();
             $table->foreignId('receta_id')->constrained('recetas')->cascadeOnDelete();
-
-            $table->timestamps();
         });
     }
 

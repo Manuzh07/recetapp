@@ -50,4 +50,13 @@ class Receta extends Model
     {
         return $this->belongsToMany(Usuario::class, 'favoritos');
     }
+    public function comentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class);
+    }
+
+    public function pasos(): HasMany
+    {
+        return $this->hasMany(Paso::class)->orderBy('numero_paso');
+    }
 }

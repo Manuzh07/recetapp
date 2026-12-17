@@ -18,6 +18,8 @@ return new class extends Migration
 
             $table->foreignId('receta_id')->constrained('recetas')->cascadeOnDelete();
 
+            $table->unique(['receta_id', 'numero_paso']);
+
             $table->timestamps();
         });
     }
