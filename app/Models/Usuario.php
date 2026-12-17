@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -38,5 +39,14 @@ class Usuario extends Authenticatable
     public function valoraciones(): HasMany
     {
         return $this->hasMany(Valoracion::class);
+    }
+        public function colecciones(): HasMany
+    {
+        return $this->hasMany(Coleccion::class);
+    }
+
+    public function favoritos(): BelongsToMany
+    {
+        return $this->belongsToMany(Receta::class, 'favoritos');
     }
 }

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nombre', 100);
             $table->text('descripcion')->nullable();
 
-            $table->foreignId('usuario_id')->constrained('usuarios');
+            $table->foreignId('usuario_id')->constrained('usuarios')->cascadeOnDelete();
 
             $table->timestamps();
         });
