@@ -35,8 +35,19 @@ class Usuario extends Authenticatable
     {
         return $this->hasMany(Receta::class);
     }
+
     public function valoraciones(): HasMany
     {
         return $this->hasMany(Valoracion::class);
+    }
+
+    public function comentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class);
+    }
+
+    public function colecciones(): HasMany
+    {
+        return $this->hasMany(Coleccion::class);
     }
 }
