@@ -16,8 +16,8 @@ return new class extends Migration
             $table->unsignedTinyInteger('calificacion');
             $table->timestamp('fecha')->useCurrent();
 
-            $table->foreignId('usuario_id')->constrained('usuarios');
-            $table->foreignId('receta_id')->constrained('recetas');
+            $table->foreignId('usuario_id')->constrained('usuarios')->cascadeOnDelete();
+            $table->foreignId('receta_id')->constrained('recetas')->cascadeOnDelete();
 
             $table->unique(['usuario_id', 'receta_id']);
         });

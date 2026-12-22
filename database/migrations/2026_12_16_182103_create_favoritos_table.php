@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('favoritos', function (Blueprint $table) {
-            $table->foreignId('usuario_id')->constrained('usuarios');
-            $table->foreignId('receta_id')->constrained('recetas');
+            $table->foreignId('usuario_id')->constrained('usuarios')->cascadeOnDelete();
+            $table->foreignId('receta_id')->constrained('recetas')->cascadeOnDelete();
 
             $table->primary(['usuario_id', 'receta_id']);
         });
