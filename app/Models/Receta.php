@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'titulo',
@@ -31,10 +31,22 @@ class Receta extends Model
     {
         return $this->belongsTo(Categoria::class);
     }
+
     public function valoraciones(): HasMany
     {
         return $this->hasMany(Valoracion::class);
     }
+
+    public function pasos(): HasMany
+    {
+        return $this->hasMany(Paso::class)->orderBy('numero_paso');
+    }
+
+    public function comentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class);
+    }
+
     public function ingredientes(): BelongsToMany
     {
         return $this->belongsToMany(Ingrediente::class)
@@ -49,14 +61,5 @@ class Receta extends Model
     public function usuariosFavoritos(): BelongsToMany
     {
         return $this->belongsToMany(Usuario::class, 'favoritos');
-    }
-    public function comentarios(): HasMany
-    {
-        return $this->hasMany(Comentario::class);
-    }
-
-    public function pasos(): HasMany
-    {
-        return $this->hasMany(Paso::class)->orderBy('numero_paso');
     }
 }

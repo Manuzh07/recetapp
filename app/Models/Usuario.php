@@ -7,8 +7,8 @@ use Database\Factories\UsuarioFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -18,6 +18,8 @@ class Usuario extends Authenticatable
 {
     /** @use HasFactory<UsuarioFactory> */
     use HasFactory, Notifiable;
+
+    protected $table = 'usuarios';
 
     /**
      * Get the attributes that should be cast.
@@ -31,16 +33,23 @@ class Usuario extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    protected $table = 'usuarios';
+
     public function recetas(): HasMany
     {
         return $this->hasMany(Receta::class);
     }
+
     public function valoraciones(): HasMany
     {
         return $this->hasMany(Valoracion::class);
     }
-        public function colecciones(): HasMany
+
+    public function comentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class);
+    }
+
+    public function colecciones(): HasMany
     {
         return $this->hasMany(Coleccion::class);
     }
@@ -48,9 +57,5 @@ class Usuario extends Authenticatable
     public function favoritos(): BelongsToMany
     {
         return $this->belongsToMany(Receta::class, 'favoritos');
-    }
-    public function comentarios(): HasMany
-    {
-        return $this->hasMany(Comentario::class);
     }
 }
